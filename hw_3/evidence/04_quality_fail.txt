@@ -1,0 +1,40 @@
+=== Обнаружение намеренного нарушения в витрине ===
+
+-- добавляем дубль строки в dm.ec_snapshot_stats --
+INSERT 0 1
+
+-- dbt test с дублем: ожидаем падение --
+
+14:44:22  1 of 2 FAIL 1 reconcile_ec_totals .............................................. [FAIL 1 in 0.10s]
+14:44:22  2 of 2 FAIL 1 unique_ec_snapshot_key ........................................... [FAIL 1 in 0.07s]
+14:44:22  Failure in test reconcile_ec_totals (tests/reconcile_ec_totals.sql)
+14:44:22    Got 1 result, configured to fail if != 0
+14:44:22  Failure in test unique_ec_snapshot_key (tests/unique_ec_snapshot_key.sql)
+14:44:22    Got 1 result, configured to fail if != 0
+14:44:22  Done. PASS=0 WARN=0 ERROR=2 SKIP=0 TOTAL=2
+
+
+
+-- восстановление: dbt build --select ec_snapshot_stats --
+
+14:44:39  Completed successfully
+14:44:39  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+
+
+
+-- повторный dbt test: ожидаем успех --
+
+14:44:50  1 of 2 PASS reconcile_ec_totals ................................................ [PASS in 0.20s]
+14:44:50  2 of 2 PASS unique_ec_snapshot_key ............................................. [PASS in 0.07s]
+14:44:51  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
+
+
+
+-- состояние после восстановления --
+ as_of_date | rows | proteins 
+------------+------+----------
+ 2026-12-01 |    3 |       90
+ 2026-12-08 |    3 |       97
+ 2026-12-15 |    3 |      102
+(3 rows)
+

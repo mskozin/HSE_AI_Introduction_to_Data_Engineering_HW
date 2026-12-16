@@ -1,0 +1,5 @@
+-- Схемы ДЗ3. STG/ODS/DDS приходят из сохранённой выборки ДЗ2, DM строит dbt.
+CREATE SCHEMA IF NOT EXISTS stg;
+CREATE SCHEMA IF NOT EXISTS ods;
+CREATE SCHEMA IF NOT EXISTS dds;
+CREATE SCHEMA IF NOT EXISTS dm;

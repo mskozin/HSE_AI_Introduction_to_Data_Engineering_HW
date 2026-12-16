@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: stg
+    schema: stg
+    description: "Сохранённая выборка STG из ДЗ2: метаданные принятых пакетов."
+    tables:
+      - name: snapshots
+        description: Один пакет = один полный снимок P450; as_of задаёт порядок срезов.
+        columns:
+          - name: batch_id
+            tests: [not_null, unique]
+          - name: as_of
+            tests: [not_null, unique]
+
+  - name: ods
+    schema: ods
+    description: "Сохранённая выборка ODS из ДЗ2: текущее очищенное состояние и журнал изменений."
+    tables:
+      - name: proteins
+        description: Одна строка = активный белок P450.
+        columns:
+          - name: accession
+            tests: [not_null, unique]
+          - name: row_hash
+            tests: [not_null]
+      - name: change_log
+        description: Одна строка = одно изменение accession в пакете.
+
+  - name: dds
+    schema: dds
+    description: "Сохранённая выборка DDS из ДЗ2: SCD2-версии белков."
+    tables:
+      - name: protein_history
+        description: Версии белка по accession с интервалами dbt_valid_from/to.
+        columns:
+          - name: dbt_scd_id
+            tests: [not_null, unique]
+          - name: accession
+            tests: [not_null]

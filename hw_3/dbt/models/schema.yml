@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: as_of_versions
+    description: SCD2-версии ДЗ2, сопоставленные с срезами as_of по пакетам.
+    columns:
+      - name: version_key
+        tests: [not_null, unique]
+      - name: accession
+        tests: [not_null]
+
+  - name: as_of_proteins
+    description: Состояние каталога на каждый срез as_of, одна строка = активный белок.
+    columns:
+      - name: as_of_date
+        tests: [not_null]
+      - name: accession
+        tests: [not_null]
+
+  - name: ec_snapshot_stats
+    description: Витрина as_of_date × EC-класс. Число белков, изоформ, длины и массы.
+    columns:
+      - name: as_of_date
+        tests: [not_null]
+      - name: ec_class
+        tests: [not_null]
+      - name: proteins
+        tests: [not_null]
+
+  - name: process_snapshot_stats
+    description: Витрина as_of_date × биологический процесс (keyword).
+    columns:
+      - name: as_of_date
+        tests: [not_null]
+      - name: keyword
+        tests: [not_null]
+
+  - name: protein_current
+    description: Детальный текущий срез P450 с EC-классом.
+    columns:
+      - name: accession
+        tests: [not_null, unique]
+      - name: ec_class
+        tests: [not_null]
+
+  - name: snapshot_summary
+    description: "Сводка по срезам: размер каталога и изменения пакета."
+    columns:
+      - name: as_of_date
+        tests: [not_null, unique]
+      - name: source_records
+        tests: [not_null]
+
+  - name: ec_latest_stats
+    description: Витрина EC-классов только для актуального среза (KPI).
+    columns:
+      - name: as_of_date
+        tests: [not_null]
+      - name: ec_class
+        tests: [not_null]

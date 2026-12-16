@@ -1,0 +1,70 @@
+name: hw3_dm
+
+x-superset: &superset
+  build: ./superset
+  image: hw3-superset:6.0.0
+  environment: &superset-env
+    SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+    SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-hw3-local-demo-secret-change-for-public-deployment-2026}
+    SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME:-teacher}
+    SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-teacher@example.org}
+    SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-Course_demo_2026!}
+    POSTGRES_DB: ${POSTGRES_DB:-p450_dm}
+    POSTGRES_USER: ${POSTGRES_USER:-de_user}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-de_password}
+    BI_USER: ${BI_USER:-bi_reader}
+    BI_PASSWORD: ${BI_PASSWORD:-bi_password}
+  volumes:
+    - ./superset:/app/pythonpath:ro
+    - ./scripts:/app/course_scripts:ro
+  depends_on:
+    postgres: {condition: service_healthy}
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-p450_dm}
+      POSTGRES_USER: ${POSTGRES_USER:-de_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-de_password}
+    ports: ['127.0.0.1:${POSTGRES_PORT:-35432}:5432']
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      retries: 30
+
+  superset:
+    <<: *superset
+    ports: ['127.0.0.1:${SUPERSET_PORT:-38080}:8088']
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8088/health', timeout=5)"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  superset-init:
+    <<: *superset
+    profiles: [tools]
+    command: [python, /app/pythonpath/init_superset.py]
+
+  tools:
+    build: .
+    image: hw3-dbt:1.9.8
+    profiles: [tools]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-p450_dm}
+      POSTGRES_USER: ${POSTGRES_USER:-de_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-de_password}
+    volumes:
+      - ./dbt:/app/dbt
+      - ./scripts:/app/scripts:ro
+      - ./sql:/app/sql:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+
+volumes:
+  pg_data:

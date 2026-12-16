@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# dbt и локальные результаты
+dbt/target/
+dbt/logs/
+logs/
+*.log
+!evidence/*.log
+
+# Docker и ОС
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

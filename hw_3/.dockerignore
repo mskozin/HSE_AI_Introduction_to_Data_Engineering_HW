@@ -1,0 +1,7 @@
+.git
+.env
+evidence
+dbt/target
+dbt/logs
+**/__pycache__
+*.pyc

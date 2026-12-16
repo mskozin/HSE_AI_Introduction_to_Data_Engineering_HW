@@ -1,0 +1,51 @@
+=== Чистое развёртывание ДЗ3 с нуля ===
+
+-- 1. docker compose down -v (удаляем том ДЗ3) --
+ Network hw3_dm_default  Removing
+ Volume hw3_dm_pg_data  Removing
+ Volume hw3_dm_pg_data  Removed
+ Network hw3_dm_default  Removed
+
+-- 2. docker compose up -d postgres --
+ Container hw3_dm-postgres-1  Starting
+ Container hw3_dm-postgres-1  Started
+snapshots=3
+ods=102
+history=110
+
+-- 3. dbt build --
+
+14:57:40  Completed successfully
+14:57:40  Done. PASS=41 WARN=0 ERROR=0 SKIP=0 TOTAL=41
+
+
+
+-- 4. superset-init и superset --
+
+Создан учебный пользователь: teacher
+ГОТОВО: БД метаданных и пользователь Superset
+
+
+ Container hw3_dm-superset-1  Starting
+ Container hw3_dm-superset-1  Started
+
+-- 5. setup_bi.py --
+
+ГОТОВО: /superset/dashboard/hw3-p450-mart/; datasets=1,2; 4 карточки и 2 фильтра
+
+
+
+-- 6. Сверка BI после чистого развёртывания --
+Superset: http://localhost:8088
+KPI — актуальный срез, все EC: [{'proteins': 102, 'isoforms': 42}]
+KPI — актуальный срез, EC-класс 1: [{'proteins': 84, 'isoforms': 35}]
+Динамика по срезам: [{'as_of_date': 1797292800000.0, 'proteins': 102}, {'as_of_date': 1796083200000.0, 'proteins': 90}, {'as_of_date': 1796688000000.0, 'proteins': 97}]
+
+-- 7. Итоговые счётчики витрины --
+ as_of_date | rows | proteins 
+------------+------+----------
+ 2026-12-01 |    3 |       90
+ 2026-12-08 |    3 |       97
+ 2026-12-15 |    3 |      102
+(3 rows)
+

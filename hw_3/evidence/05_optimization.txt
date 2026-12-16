@@ -1,0 +1,155 @@
+=== Оптимизация витрины ДЗ3 ===
+
+### 1. Реальная витрина: запрос по view dm.as_of_proteins
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          QUERY PLAN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=72.19..72.33 rows=2 width=40) (actual time=0.621..0.629 rows=3 loops=1)
+   Group Key: (split_part(COALESCE(NULLIF(TRIM(BOTH FROM split_part(as_of_proteins.ec_numbers, ','::text, 1)), ''::text), '(без EC)'::text), '.'::text, 1))
+   Buffers: shared hit=20
+   ->  Sort  (cost=72.19..72.22 rows=13 width=33) (actual time=0.605..0.612 rows=102 loops=1)
+         Sort Key: (split_part(COALESCE(NULLIF(TRIM(BOTH FROM split_part(as_of_proteins.ec_numbers, ','::text, 1)), ''::text), '(без EC)'::text), '.'::text, 1))
+         Sort Method: quicksort  Memory: 29kB
+         Buffers: shared hit=20
+         ->  Subquery Scan on as_of_proteins  (cost=50.87..71.95 rows=13 width=33) (actual time=0.410..0.579 rows=102 loops=1)
+               Buffers: shared hit=20
+               ->  Nested Loop  (cost=50.87..71.69 rows=13 width=636) (actual time=0.404..0.546 rows=102 loops=1)
+                     Join Filter: ((open_snap.as_of_date <= ((snapshots.as_of)::date)) AND (((CASE WHEN (((lead(open_snap.as_of_date) OVER (?)) IS NULL) AND (((min(s.as_of_date)) IS NULL) OR ((min(s.as_of_date)) < open_snap.as_of_date))) THEN NULL::date WHEN (((min(s.as_of_date)) IS NULL) OR ((min(s.as_of_date)) < open_snap.as_of_date)) THEN (lead(open_snap.as_of_date) OVER (?)) WHEN ((lead(open_snap.as_of_date) OVER (?)) IS NULL) THEN (min(s.as_of_date)) ELSE LEAST((min(s.as_of_date)), (lead(open_snap.as_of_date) OVER (?))) END) IS NULL) OR (((snapshots.as_of)::date) < (CASE WHEN (((lead(open_snap.as_of_date) OVER (?)) IS NULL) AND (((min(s.as_of_date)) IS NULL) OR ((min(s.as_of_date)) < open_snap.as_of_date))) THEN NULL::date WHEN (((min(s.as_of_date)) IS NULL) OR ((min(s.as_of_date)) < open_snap.as_of_date)) THEN (lead(open_snap.as_of_date) OVER (?)) WHEN ((lead(open_snap.as_of_date) OVER (?)) IS NULL) THEN (min(s.as_of_date)) ELSE LEAST((min(s.as_of_date)), (lead(open_snap.as_of_date) OVER (?))) END))))
+                     Rows Removed by Join Filter: 8
+                     Buffers: shared hit=20
+                     ->  Unique  (cost=0.00..13.15 rows=1 width=4) (actual time=0.017..0.019 rows=1 loops=1)
+                           Buffers: shared hit=1
+                           ->  Seq Scan on snapshots  (cost=0.00..13.15 rows=1 width=4) (actual time=0.015..0.016 rows=1 loops=1)
+                                 Filter: ((as_of)::date = '2026-12-15'::date)
+                                 Rows Removed by Filter: 2
+                                 Buffers: shared hit=1
+                     ->  Merge Left Join  (cost=50.87..55.63 rows=116 width=648) (actual time=0.377..0.496 rows=110 loops=1)
+                           Merge Cond: ((protein_history.accession)::text = (cl.accession)::text)
+                           Buffers: shared hit=19
+                           CTE snaps
+                             ->  Seq Scan on snapshots snapshots_1  (cost=0.00..12.62 rows=210 width=36) (actual time=0.002..0.003 rows=3 loops=1)
+                                   Buffers: shared hit=1
+                           ->  WindowAgg  (cost=29.23..31.55 rows=116 width=597) (actual time=0.301..0.381 rows=110 loops=1)
+                                 Buffers: shared hit=17
+                                 ->  Sort  (cost=29.23..29.52 rows=116 width=30) (actual time=0.288..0.294 rows=110 loops=1)
+                                       Sort Key: protein_history.accession, protein_history.dbt_valid_from
+                                       Sort Method: quicksort  Memory: 33kB
+                                       Buffers: shared hit=17
+                                       ->  Hash Left Join  (cost=6.83..25.25 rows=116 width=30) (actual time=0.038..0.128 rows=110 loops=1)
+                                             Hash Cond: (protein_history.source_batch_id = open_snap.batch_id)
+                                             Buffers: shared hit=14
+                                             ->  Seq Scan on protein_history  (cost=0.00..14.10 rows=110 width=36) (actual time=0.005..0.031 rows=110 loops=1)
+                                                   Buffers: shared hit=13
+                                             ->  Hash  (cost=4.20..4.20 rows=210 width=36) (actual time=0.016..0.016 rows=3 loops=1)
+                                                   Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                   Buffers: shared hit=1
+                                                   ->  CTE Scan on snaps open_snap  (cost=0.00..4.20 rows=210 width=36) (actual time=0.005..0.007 rows=3 loops=1)
+                                                         Buffers: shared hit=1
+                           ->  GroupAggregate  (cost=9.02..9.07 rows=3 width=11) (actual time=0.069..0.072 rows=3 loops=1)
+                                 Group Key: cl.accession
+                                 Buffers: shared hit=2
+                                 ->  Sort  (cost=9.02..9.02 rows=3 width=11) (actual time=0.065..0.065 rows=3 loops=1)
+                                       Sort Key: cl.accession
+                                       Sort Method: quicksort  Memory: 25kB
+                                       Buffers: shared hit=2
+                                       ->  Hash Join  (cost=3.45..8.99 rows=3 width=11) (actual time=0.046..0.047 rows=3 loops=1)
+                                             Hash Cond: (s.batch_id = cl.batch_id)
+                                             Buffers: shared hit=2
+                                             ->  CTE Scan on snaps s  (cost=0.00..4.20 rows=210 width=36) (actual time=0.000..0.001 rows=3 loops=1)
+                                             ->  Hash  (cost=3.41..3.41 rows=3 width=17) (actual time=0.030..0.030 rows=3 loops=1)
+                                                   Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                   Buffers: shared hit=2
+                                                   ->  Seq Scan on change_log cl  (cost=0.00..3.41 rows=3 width=17) (actual time=0.021..0.022 rows=3 loops=1)
+                                                         Filter: ((operation)::text = 'DELETE'::text)
+                                                         Rows Removed by Filter: 110
+                                                         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=304
+ Planning Time: 7.267 ms
+ Execution Time: 0.986 ms
+(63 rows)
+
+
+### 2. Та же логика по материализованной витрине dm.ec_snapshot_stats
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=15.01..15.05 rows=2 width=64) (actual time=0.054..0.055 rows=3 loops=1)
+   Group Key: ec_class
+   Buffers: shared hit=4
+   ->  Sort  (cost=15.01..15.02 rows=2 width=40) (actual time=0.045..0.045 rows=3 loops=1)
+         Sort Key: ec_class
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=4
+         ->  Seq Scan on ec_snapshot_stats  (cost=0.00..15.00 rows=2 width=40) (actual time=0.011..0.012 rows=3 loops=1)
+               Filter: (as_of_date = '2026-12-15'::date)
+               Rows Removed by Filter: 6
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=66
+ Planning Time: 0.243 ms
+ Execution Time: 0.096 ms
+(15 rows)
+
+
+### 3. Бенчмарк-копия витрины 18 000 строк: до индекса
+DROP SCHEMA
+CREATE SCHEMA
+SELECT 18000
+ANALYZE
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=511.00..511.04 rows=3 width=37) (actual time=4.374..4.391 rows=3 loops=1)
+   Group Key: ec_class
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=256
+   ->  Seq Scan on ec_snapshot_stats  (cost=0.00..481.00 rows=6000 width=13) (actual time=0.008..3.337 rows=6000 loops=1)
+         Filter: (as_of_date = '2026-12-15'::date)
+         Rows Removed by Filter: 12000
+         Buffers: shared hit=256
+ Planning:
+   Buffers: shared hit=55
+ Planning Time: 0.296 ms
+ Execution Time: 4.544 ms
+(12 rows)
+
+
+### 4. Бенчмарк-копия: после индекса (as_of_date, ec_class)
+CREATE INDEX
+ANALYZE
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=431.79..431.82 rows=3 width=37) (actual time=2.108..2.115 rows=3 loops=1)
+   Group Key: ec_class
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=256 read=7
+   ->  Bitmap Heap Scan on ec_snapshot_stats  (cost=70.79..401.79 rows=6000 width=13) (actual time=0.241..1.125 rows=6000 loops=1)
+         Recheck Cond: (as_of_date = '2026-12-15'::date)
+         Heap Blocks: exact=256
+         Buffers: shared hit=256 read=7
+         ->  Bitmap Index Scan on ix_bench_ec_stats_asof_ec  (cost=0.00..69.29 rows=6000 width=0) (actual time=0.214..0.215 rows=6000 loops=1)
+               Index Cond: (as_of_date = '2026-12-15'::date)
+               Buffers: shared read=7
+ Planning:
+   Buffers: shared hit=99 read=1
+ Planning Time: 0.438 ms
+ Execution Time: 2.261 ms
+(15 rows)
+
+
+### 5. Индекс на реальной витрине
+CREATE INDEX
+ANALYZE
+            indexname             
+----------------------------------
+ ix_dm_ec_snapshot_stats_as_of_ec
+(1 row)
+
+
+### 6. Убираем бенчмарк-схему
+DROP SCHEMA
+
+### 7. Индекс реальной витрины воспроизводится post-hook модели ec_snapshot_stats
+            indexname             |                                                 indexdef                                                 
+----------------------------------+----------------------------------------------------------------------------------------------------------
+ ix_dm_ec_snapshot_stats_as_of_ec | CREATE INDEX ix_dm_ec_snapshot_stats_as_of_ec ON dm.ec_snapshot_stats USING btree (as_of_date, ec_class)
+(1 row)
+

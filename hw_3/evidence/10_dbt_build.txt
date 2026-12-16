@@ -1,0 +1,13 @@
+=== dbt build: создание объектов и проверки ===
+
+15:08:03  11 of 41 OK created sql view model dm.protein_current .......................... [CREATE VIEW in 0.32s]
+15:08:03  12 of 41 OK created sql view model dm.as_of_versions ........................... [CREATE VIEW in 0.22s]
+15:08:04  20 of 41 OK created sql view model dm.as_of_proteins ........................... [CREATE VIEW in 0.20s]
+15:08:05  23 of 41 OK created sql incremental model dm.ec_snapshot_stats ................. [INSERT 0 3 in 0.60s]
+15:08:07  24 of 41 OK created sql table model dm.process_snapshot_stats .................. [SELECT 196 in 1.65s]
+15:08:08  35 of 41 OK created sql view model dm.ec_latest_stats .......................... [CREATE VIEW in 0.29s]
+15:08:09  36 of 41 OK created sql view model dm.snapshot_summary ......................... [CREATE VIEW in 0.31s]
+15:08:10  Completed successfully
+15:08:10  Done. PASS=41 WARN=0 ERROR=0 SKIP=0 TOTAL=41
+
+

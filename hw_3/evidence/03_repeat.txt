@@ -1,0 +1,33 @@
+=== Повтор dbt build на том же входе ===
+
+-- до повторной сборки --
+ as_of_date | rows | proteins 
+------------+------+----------
+ 2026-12-01 |    3 |       90
+ 2026-12-08 |    3 |       97
+ 2026-12-15 |    3 |      102
+(3 rows)
+
+
+-- dbt build #1 --
+
+14:43:47  Completed successfully
+14:43:47  Done. PASS=41 WARN=0 ERROR=0 SKIP=0 TOTAL=41
+
+
+
+-- dbt build #2 --
+
+14:44:09  Completed successfully
+14:44:09  Done. PASS=41 WARN=0 ERROR=0 SKIP=0 TOTAL=41
+
+
+
+-- после повторной сборки --
+ as_of_date | rows | proteins 
+------------+------+----------
+ 2026-12-01 |    3 |       90
+ 2026-12-08 |    3 |       97
+ 2026-12-15 |    3 |      102
+(3 rows)
+

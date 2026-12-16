@@ -1,0 +1,14 @@
+=== Показатели Superset (API карточек) ===
+Superset: http://localhost:8088; datasets: ec_snapshot_stats=1, ec_latest_stats=2
+KPI — актуальный срез, все EC: [{'proteins': 102, 'isoforms': 42}]
+KPI — актуальный срез, EC-класс 1: [{'proteins': 84, 'isoforms': 35}]
+Динамика по срезам: [{'as_of_date': 1797292800000.0, 'proteins': 102}, {'as_of_date': 1796083200000.0, 'proteins': 90}, {'as_of_date': 1796688000000.0, 'proteins': 97}]
+
+=== Те же показатели SQL-запросом к витрине ===
+check_name | proteins | isoforms
+KPI актуальный срез | 102 | 42
+KPI актуальный срез, EC-класс 1 | 84 | 35
+Динамика 2026-12-01 | 90 | 35
+Динамика 2026-12-08 | 97 | 40
+Динамика 2026-12-15 | 102 | 42
+Строк: 5

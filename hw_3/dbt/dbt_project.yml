@@ -1,0 +1,13 @@
+name: p450_marts
+version: '1.0'
+config-version: 2
+profile: p450_marts
+require-dbt-version: [">=1.9.0", "<1.10.0"]
+model-paths: [models]
+test-paths: [tests]
+macro-paths: [macros]
+models:
+  p450_marts:
+    +schema: dm
+    +materialized: table
+    +post-hook: "grant usage on schema {{ this.schema }} to bi_reader; grant select on {{ this }} to bi_reader"

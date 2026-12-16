@@ -1,0 +1,82 @@
+=== Инкрементальное обновление витрины dm.ec_snapshot_stats ===
+
+-- 1. До дельты (3 среза) --
+ as_of_date | rows | proteins 
+------------+------+----------
+ 2026-12-01 |    3 |       90
+ 2026-12-08 |    3 |       97
+ 2026-12-15 |    3 |      102
+(3 rows)
+
+
+-- 2. Применяем демонстрационную дельту batch_004 --
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+
+-- 3. dbt build --select ec_snapshot_stats (инкрементально) --
+
+14:46:20  1 of 8 START sql incremental model dm.ec_snapshot_stats ........................ [RUN]
+14:46:20  1 of 8 OK created sql incremental model dm.ec_snapshot_stats ................... [INSERT 0 6 in 0.29s]
+14:46:20  2 of 8 START test not_null_ec_snapshot_stats_as_of_date ........................ [RUN]
+14:46:20  2 of 8 PASS not_null_ec_snapshot_stats_as_of_date .............................. [PASS in 0.07s]
+14:46:20  3 of 8 START test not_null_ec_snapshot_stats_ec_class .......................... [RUN]
+14:46:20  3 of 8 PASS not_null_ec_snapshot_stats_ec_class ................................ [PASS in 0.04s]
+14:46:20  4 of 8 START test not_null_ec_snapshot_stats_proteins .......................... [RUN]
+14:46:20  4 of 8 PASS not_null_ec_snapshot_stats_proteins ................................ [PASS in 0.04s]
+14:46:21  Completed successfully
+14:46:21  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+
+
+
+-- 4. После инкремента: появился срез 2026-12-22 --
+ as_of_date | rows | proteins 
+------------+------+----------
+ 2026-12-01 |    3 |       90
+ 2026-12-08 |    3 |       97
+ 2026-12-15 |    3 |      102
+ 2026-12-22 |    3 |      103
+(4 rows)
+
+
+-- 5. Повторный инкрементальный build: без дублей --
+
+14:46:28  Completed successfully
+14:46:28  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+
+
+ as_of_date | rows | proteins 
+------------+------+----------
+ 2026-12-01 |    3 |       90
+ 2026-12-08 |    3 |       97
+ 2026-12-15 |    3 |      102
+ 2026-12-22 |    3 |      103
+(4 rows)
+
+
+-- 6. Проверки на инкрементальном результате --
+
+14:46:35  1 of 2 PASS reconcile_snapshot_counts .......................................... [PASS in 0.07s]
+14:46:35  2 of 2 PASS unique_ec_snapshot_key ............................................. [PASS in 0.05s]
+14:46:35  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
+
+
+
+-- 7. Удаляем демонстрационную дельту --
+DELETE 2
+DELETE 2
+DELETE 1
+
+-- 8. Полный пересчёт возвращает 3 среза --
+
+14:46:45  Completed successfully
+14:46:45  Done. PASS=41 WARN=0 ERROR=0 SKIP=0 TOTAL=41
+
+
+ as_of_date | rows | proteins 
+------------+------+----------
+ 2026-12-01 |    3 |       90
+ 2026-12-08 |    3 |       97
+ 2026-12-15 |    3 |      102
+(3 rows)
+
