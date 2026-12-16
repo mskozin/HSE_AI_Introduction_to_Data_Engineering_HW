@@ -1,0 +1,38 @@
+﻿ batch_id  |         as_of          | records_count | raw_rows 
+-----------+------------------------+---------------+----------
+ batch_001 | 2026-12-01 03:00:00+03 |            90 |       90
+ batch_002 | 2026-12-08 03:00:00+03 |            97 |       97
+ batch_003 | 2026-12-15 03:00:00+03 |           102 |      102
+(3 rows)
+
+ batch_id  | operation | count 
+-----------+-----------+-------
+ batch_001 | INSERT    |    90
+ batch_002 | DELETE    |     1
+ batch_002 | INSERT    |     8
+ batch_002 | UPDATE    |     3
+ batch_003 | DELETE    |     2
+ batch_003 | INSERT    |     7
+ batch_003 | UPDATE    |     2
+(7 rows)
+
+ ods_rows 
+----------
+      102
+(1 row)
+
+ pipeline_name | last_batch_id |       last_as_of       
+---------------+---------------+------------------------
+ proteins_p450 | batch_003     | 2026-12-15 03:00:00+03
+(1 row)
+
+ history_versions | current_versions 
+------------------+------------------
+              110 |              102
+(1 row)
+
+ ec_groups 
+-----------
+        21
+(1 row)
+

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: ods
+    description: "Текущее очищенное состояние белков, которое заполняет refresh_ods."
+    schema: ods
+    tables:
+      - name: proteins
+        description: "Одна строка — активный белок (accession); row_hash сравнивает бизнес-содержимое версий."

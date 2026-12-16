@@ -1,0 +1,11 @@
+﻿[2026-12-15T16:47:53.637+0000] {subprocess.py:106} INFO - 16:47:53  13 of 26 FAIL 2 history_no_overlap ............................................. [FAIL 2 in 0.03s]
+[2026-12-15T16:47:53.688+0000] {subprocess.py:106} INFO - 16:47:53  14 of 26 FAIL 1 history_single_current ......................................... [FAIL 1 in 0.05s]
+[2026-12-15T16:47:53.926+0000] {subprocess.py:106} INFO - 16:47:53  Completed with 2 errors, 0 partial successes, and 0 warnings:
+[2026-12-15T16:47:53.927+0000] {subprocess.py:106} INFO - 16:47:53  Failure in test history_no_overlap (tests/history_no_overlap.sql)
+[2026-12-15T16:47:53.927+0000] {subprocess.py:106} INFO - 16:47:53    Got 2 results, configured to fail if != 0
+[2026-12-15T16:47:53.929+0000] {subprocess.py:106} INFO - 16:47:53  Failure in test history_single_current (tests/history_single_current.sql)
+[2026-12-15T16:47:53.929+0000] {subprocess.py:106} INFO - 16:47:53    Got 1 result, configured to fail if != 0
+[2026-12-15T16:47:53.932+0000] {subprocess.py:106} INFO - 16:47:53  Done. PASS=18 WARN=0 ERROR=2 SKIP=6 TOTAL=26
+[2026-12-15T16:47:54.436+0000] {taskinstance.py:3336} ERROR - Task failed with exception
+[2026-12-15T16:47:54.442+0000] {taskinstance.py:1242} INFO - Marking task as FAILED. dag_id=proteins_p450_etl, task_id=dbt_build, run_id=run_qa_fail, execution_date=20261215T164744, start_date=20261215T164748, end_date=20261215T164754
+[2026-12-15T16:47:54.491+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 22 for task dbt_build (Bash command failed. The command returned a non-zero exit code 1.; 1398)

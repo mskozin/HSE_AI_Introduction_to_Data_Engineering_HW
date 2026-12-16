@@ -1,0 +1,106 @@
+{
+  "base_records": 104,
+  "batches": {
+    "batch_001": {
+      "as_of": "2026-12-01T00:00:00+00:00",
+      "records": 90,
+      "new": [
+        "Q9HB55-3",
+        "Q9HB55-4",
+        "Q9HB55-6",
+        "Q9HBI6",
+        "Q9HCS2",
+        "Q9HCS2-2",
+        "Q9NR63",
+        "Q9NR63-2",
+        "Q9NR63-3",
+        "Q9NYL5",
+        "Q9UNU6",
+        "Q9Y6A2",
+        "Q9Y6A2-2",
+        "Q9Y6A2-3"
+      ],
+      "note": "Стартовый срез: 90 реальных записей P450; остальные 14 появятся позже"
+    },
+    "batch_002": {
+      "as_of": "2026-12-08T00:00:00+00:00",
+      "records": 97,
+      "new": [
+        "Q9HB55-3",
+        "Q9HB55-4",
+        "Q9HB55-6",
+        "Q9HBI6",
+        "Q9HCS2",
+        "Q9HCS2-2",
+        "Q9NR63",
+        "Q9NR63-2"
+      ],
+      "updated": [
+        {
+          "accession": "A0A087X1C5",
+          "field": "keywords",
+          "added": "Drug metabolism",
+          "old": "Cytoplasm, Glycoprotein, Heme, Iron, Membrane, Metal-binding, Mitochondrion, Monooxygenase, Oxidoreductase, Proteomics identification, Reference proteome, Transmembrane, Transmembrane helix",
+          "new": "Cytoplasm, Glycoprotein, Heme, Iron, Membrane, Metal-binding, Mitochondrion, Monooxygenase, Oxidoreductase, Proteomics identification, Reference proteome, Transmembrane, Transmembrane helix, Drug metabolism"
+        },
+        {
+          "accession": "P08686-2",
+          "field": "keywords",
+          "added": "Steroid metabolism",
+          "old": null,
+          "new": "Steroid metabolism"
+        },
+        {
+          "accession": "P19099",
+          "field": "keywords",
+          "added": "Aldosterone biosynthesis",
+          "old": "3D-structure, Disease variant, Heme, Iron, Lipid metabolism, Membrane, Metal-binding, Mitochondrion, Mitochondrion inner membrane, Monooxygenase, Oxidoreductase, Proteomics identification, Reference proteome, Steroid metabolism, Steroidogenesis, Transit peptide",
+          "new": "3D-structure, Disease variant, Heme, Iron, Lipid metabolism, Membrane, Metal-binding, Mitochondrion, Mitochondrion inner membrane, Monooxygenase, Oxidoreductase, Proteomics identification, Reference proteome, Steroid metabolism, Steroidogenesis, Transit peptide, Aldosterone biosynthesis"
+        }
+      ],
+      "deleted": [
+        "P04798"
+      ]
+    },
+    "batch_003": {
+      "as_of": "2026-12-15T00:00:00+00:00",
+      "records": 102,
+      "new": [
+        "Q9NR63-3",
+        "Q9NYL5",
+        "Q9UNU6",
+        "Q9Y6A2",
+        "Q9Y6A2-2",
+        "Q9Y6A2-3"
+      ],
+      "updated": [
+        {
+          "accession": "O15528",
+          "field": "keywords",
+          "added": "Vitamin D metabolism",
+          "old": "Disease variant, Heme, Iron, Lipid metabolism, Membrane, Metal-binding, Mitochondrion, Monooxygenase, Oxidoreductase, Proteomics identification, Reference proteome, Transit peptide",
+          "new": "Disease variant, Heme, Iron, Lipid metabolism, Membrane, Metal-binding, Mitochondrion, Monooxygenase, Oxidoreductase, Proteomics identification, Reference proteome, Transit peptide, Vitamin D metabolism"
+        },
+        {
+          "accession": "P10632",
+          "field": "keywords",
+          "added": "Drug metabolism",
+          "old": "3D-structure, Alternative splicing, Direct protein sequencing, Endoplasmic reticulum, Heme, Iron, Lipid metabolism, Membrane, Metal-binding, Microsome, Monooxygenase, Oxidoreductase, Phosphoprotein, Proteomics identification, Reference proteome, Steroid metabolism",
+          "new": "3D-structure, Alternative splicing, Direct protein sequencing, Endoplasmic reticulum, Heme, Iron, Lipid metabolism, Membrane, Metal-binding, Microsome, Monooxygenase, Oxidoreductase, Phosphoprotein, Proteomics identification, Reference proteome, Steroid metabolism, Drug metabolism"
+        }
+      ],
+      "deleted": [
+        "P11509",
+        "P24557-2"
+      ],
+      "reappeared": [
+        "P04798"
+      ]
+    }
+  },
+  "expected": {
+    "ods_current_after_batch_001": 90,
+    "ods_current_after_batch_002": 97,
+    "ods_current_after_batch_003": 102
+  }
+}

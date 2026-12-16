@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: current_proteins
+    description: "Текущие активные белки из ODS (view над source('ods','proteins'))."
+    columns:
+      - name: accession
+        description: "Бизнес-ключ белка; уникальность и обязательность проверяются тестами."
+        data_tests: [unique, not_null]
+      - name: protein_name
+        description: "Рекомендованное название белка."
+        data_tests: [not_null]
+      - name: organism
+        description: "Научное название организма."
+        data_tests: [not_null]
+      - name: sequence
+        description: "Аминокислотная последовательность."
+        data_tests: [not_null]
+      - name: sequence_length
+        description: "Длина последовательности; должна совпадать с length(sequence)."
+        data_tests: [not_null]
+
+  - name: ec_protein_counts
+    description: "Агрегат по EC-номерам: одна строка на значение ec_numbers, строится через ref('current_proteins')."
+    columns:
+      - name: ec_numbers
+        description: "Ключ агрегата; NULL заменён на '(без EC)'."
+        data_tests: [unique, not_null]
+      - name: proteins
+        description: "Количество белков с данным EC-значением."
+        data_tests: [not_null]
+
+  - name: protein_versions
+    description: "Все версии SCD2 из snapshot protein_history с именами version_key/valid_from/valid_to/is_current."
+    columns:
+      - name: version_key
+        description: "Технический ключ версии (dbt_scd_id)."
+        data_tests: [unique, not_null]
+      - name: accession
+        description: "Бизнес-ключ белка; у одной сущности может быть несколько исторических версий."
+        data_tests: [not_null]
+
+  - name: current_protein_versions
+    description: "Только актуальные версии SCD2 (valid_to IS NULL)."
+    columns:
+      - name: version_key
+        description: "Ключ актуальной версии; уникален."
+        data_tests: [unique, not_null]
+      - name: accession
+        description: "У белка должна быть не более одной актуальной версии."
+        data_tests: [unique, not_null]

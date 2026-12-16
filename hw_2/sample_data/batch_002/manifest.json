@@ -1,0 +1,10 @@
+{
+  "batch_id": "batch_002",
+  "as_of": "2026-12-08T00:00:00+00:00",
+  "mode": "full",
+  "complete": true,
+  "records_count": 97,
+  "file": "proteins.json",
+  "sha256": "b16aa82b3103177c765adb9d11150f98bcae72ff34129f549ec15defe88b9b23",
+  "scope": "human cytochrome P450 — fixed training snapshot (derived from HW1 EBI Proteins data)"
+}

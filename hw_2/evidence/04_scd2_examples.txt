@@ -1,0 +1,24 @@
+﻿ accession  |           version_key            |         valid_from         |          valid_to          | is_current 
+------------+----------------------------------+----------------------------+----------------------------+------------
+ A0A087X1C5 | d1c0b2a23c3362e9e985eba9cb19c4b6 | 2026-12-15 19:50:59.345118 | 2026-12-15 19:51:19.602374 | f
+ A0A087X1C5 | c792a6ce276da6842b754b646eb2690d | 2026-12-15 19:51:19.602374 |                            | t
+ P04798     | 261a8f1ee9c4488e2a8587aa1be984e2 | 2026-12-15 19:50:59.345118 | 2026-12-15 19:51:19.602374 | f
+ P04798     | a26d8d4b0befdba04a3f4cb53e0b9d9f | 2026-12-15 19:51:40.934858 |                            | t
+ P11509     | 3188a06a0350fa4c5a7c1138a7636acd | 2026-12-15 19:50:59.345118 | 2026-12-15 19:51:40.934858 | f
+ P24557-2   | c2c32fbada45c874d507a1ed53fd27ac | 2026-12-15 19:50:59.345118 | 2026-12-15 19:51:40.934858 | f
+(6 rows)
+
+ accession  | source_batch_id |                                                                                                                                                                        keywords                                                                                                                                                                         
+------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ A0A087X1C5 | batch_002       | Cytoplasm, Glycoprotein, Heme, Iron, Membrane, Metal-binding, Mitochondrion, Monooxygenase, Oxidoreductase, Proteomics identification, Reference proteome, Transmembrane, Transmembrane helix, Drug metabolism
+ P04798     | batch_003       | 3D-structure, Alternative splicing, Cytoplasm, Endoplasmic reticulum, Fatty acid metabolism, Glycoprotein, Heme, Iron, Lipid biosynthesis, Lipid metabolism, Lyase, Membrane, Metal-binding, Microsome, Mitochondrion, Mitochondrion inner membrane, Monooxygenase, Oxidoreductase, Proteomics identification, Reference proteome, Steroid biosynthesis
+(2 rows)
+
+ accession  | total_versions | current_versions 
+------------+----------------+------------------
+ A0A087X1C5 |              2 |                1
+ P04798     |              2 |                1
+ P11509     |              1 |                0
+ P24557-2   |              1 |                0
+(4 rows)
+

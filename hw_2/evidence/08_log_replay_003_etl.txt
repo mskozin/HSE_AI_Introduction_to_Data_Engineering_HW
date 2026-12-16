@@ -1,0 +1,2 @@
+﻿/opt/airflow/logs/dag_id=proteins_p450_etl/run_id=replay_003/task_id=refresh_ods/attempt=1.log:[2026-12-15T16:51:35.637+0000] {subprocess.py:106} INFO - ODS: batch_003 применён | inserted=7 updated=2 deleted=2 unchanged=93
+/opt/airflow/logs/dag_id=proteins_p450_etl/run_id=replay_003/task_id=extract_to_stg/attempt=1.log:[2026-12-15T16:51:33.471+0000] {subprocess.py:106} INFO - STG: batch_003 уже загружен (sha=a8743485758c…), повтор не меняет сырой слой

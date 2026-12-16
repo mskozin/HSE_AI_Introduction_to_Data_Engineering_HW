@@ -1,20 +1,21 @@
-# Секреты и локальное окружение
+# Общие правила: секреты, окружения, кэши и служебные каталоги.
+# У папок hw_1 и hw_2 есть собственные .gitignore с более точными правилами.
+
 .env
 .venv/
-
-# Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
-
-# Jupyter
 .ipynb_checkpoints/
-
-# Данные и выгрузки не коммитим
 data/
+**/dbt/target/
+**/dbt/logs/
+logs/
+airflow_logs/
+*.log
+!evidence/*.log
 
 # ОС и IDE
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
+.vscode/

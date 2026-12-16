@@ -1,0 +1,22 @@
+# Секреты и окружение
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
+# dbt
+dbt/target/
+dbt/logs/
+
+# Airflow / Docker runtime
+logs/
+airflow_logs/
+*.log
+!evidence/*.log
+
+# Jupyter / IDE / OS
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+﻿      run_id       |    task_id     |      state      
+-------------------+----------------+-----------------
+ helper_repeat     | dbt_build      | success
+ helper_repeat     | extract_to_stg | success
+ helper_repeat     | quality_checks | success
+ helper_repeat     | refresh_ods    | success
+ replay_001        | dbt_build      | success
+ replay_001        | extract_to_stg | success
+ replay_001        | quality_checks | success
+ replay_001        | refresh_ods    | success
+ replay_002        | dbt_build      | success
+ replay_002        | extract_to_stg | success
+ replay_002        | quality_checks | success
+ replay_002        | refresh_ods    | success
+ replay_003        | dbt_build      | success
+ replay_003        | extract_to_stg | success
+ replay_003        | quality_checks | success
+ replay_003        | refresh_ods    | success
+ replay_003_repeat | dbt_build      | success
+ replay_003_repeat | extract_to_stg | success
+ replay_003_repeat | quality_checks | success
+ replay_003_repeat | refresh_ods    | success
+ run_qa_fail       | dbt_build      | failed
+ run_qa_fail       | extract_to_stg | success
+ run_qa_fail       | quality_checks | upstream_failed
+ run_qa_fail       | refresh_ods    | success
+ stale_final       | dbt_build      | upstream_failed
+ stale_final       | extract_to_stg | success
+ stale_final       | quality_checks | upstream_failed
+ stale_final       | refresh_ods    | failed
+(28 rows)
+

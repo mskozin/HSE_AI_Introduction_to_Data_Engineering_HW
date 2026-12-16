@@ -1,0 +1,66 @@
+﻿=== inject ===
+QA DEMO: injected duplicate current version qa_demo_2cd01d11345d406a802e629f5118d9e6 for A0A087X1C5
+
+=== dbt test with violation (expect errors) ===
+
+16:54:31  1 of 21 FAIL 1 current_matches_ods ............................................. [FAIL 1 in 0.08s]
+16:54:31  4 of 21 FAIL 1 history_single_current .......................................... [FAIL 1 in 0.10s]
+16:54:31  3 of 21 FAIL 1 history_no_overlap .............................................. [FAIL 1 in 0.11s]
+16:54:32  17 of 21 FAIL 1 unique_current_protein_versions_accession ...................... [FAIL 1 in 0.05s]
+16:54:32  Completed with 4 errors, 0 partial successes, and 0 warnings:
+16:54:32  Failure in test current_matches_ods (tests/current_matches_ods.sql)
+16:54:32    Got 1 result, configured to fail if != 0
+16:54:32  Failure in test history_single_current (tests/history_single_current.sql)
+16:54:32    Got 1 result, configured to fail if != 0
+16:54:32  Failure in test history_no_overlap (tests/history_no_overlap.sql)
+16:54:32    Got 1 result, configured to fail if != 0
+16:54:32  Failure in test unique_current_protein_versions_accession (models/schema.yml)
+16:54:32    Got 1 result, configured to fail if != 0
+16:54:32  Done. PASS=17 WARN=0 ERROR=4 SKIP=0 TOTAL=21
+
+
+
+=== quality_checks with violation (expect exit 1) ===
+[PASS] ods_accession_unique_not_null: violations=0
+[PASS] ods_required_fields_not_empty: violations=0
+[PASS] ods_sequence_length_and_alphabet: violations=0
+[PASS] ods_taxon_is_human: violations=0
+[PASS] ods_row_hash_matches: violations=0
+[PASS] stg_raw_count_matches_manifests: violations=0
+[PASS] ods_state_points_to_current_batch: violations=0 — state=('batch_003', datetime.datetime(2026, 12, 15, 3, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=10800)))), expected_batch=batch_003
+[FAIL] dds_current_version_unique: violations=1
+[PASS] dds_history_intervals_valid: violations=0
+[FAIL] dds_history_no_overlap: violations=1
+[FAIL] dds_current_versions_match_ods: violations=1
+docker : 
+строка:8 знак:1
++ docker compose exec -T airflow-scheduler /opt/dbt-venv/bin/python /ap ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+QUALITY CHECKS FAILED: dds_current_version_unique, dds_history_no_overlap, dds_current_versions_match_ods
+
+=== cleanup ===
+QA DEMO: removed 1 qa_demo row(s)
+
+=== dbt test after cleanup (expect success) ===
+
+16:54:38  Done. PASS=21 WARN=0 ERROR=0 SKIP=0 TOTAL=21
+
+
+
+=== quality_checks after cleanup (expect success) ===
+[PASS] ods_accession_unique_not_null: violations=0
+[PASS] ods_required_fields_not_empty: violations=0
+[PASS] ods_sequence_length_and_alphabet: violations=0
+[PASS] ods_taxon_is_human: violations=0
+[PASS] ods_row_hash_matches: violations=0
+[PASS] stg_raw_count_matches_manifests: violations=0
+[PASS] ods_state_points_to_current_batch: violations=0 — state=('batch_003', datetime.datetime(2026, 12, 15, 3, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=10800)))), expected_batch=batch_003
+[PASS] dds_current_version_unique: violations=0
+[PASS] dds_history_intervals_valid: violations=0
+[PASS] dds_history_no_overlap: violations=0
+[PASS] dds_current_versions_match_ods: violations=0
+
+QUALITY CHECKS PASSED for batch_003
